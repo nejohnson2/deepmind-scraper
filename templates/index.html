@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Postings</title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4e73df, #224abe);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .hero h1 {
+      font-weight: 700;
+    }
+    .btn-custom {
+      background-color: #4e73df;
+      color: #fff;
+    }
+    .btn-custom:hover {
+      background-color: #224abe;
+      color: #fff;
+    }
+    .toggle-link {
+      cursor: pointer;
+      color: #4e73df;
+      text-decoration: underline;
+    }
+    .table-responsive {
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 2rem;
+    }
+    td, th {
+      vertical-align: middle !important;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container">
+      <h1>📚 Rare Books Job Board</h1>
+      <p class="lead">Curated job postings just for you — updated daily.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Short Description</th>
+            <th scope="col">Relevance Score</th>
+            <th scope="col">Explanation</th>
+            <th scope="col">Full Description</th>
+            <th scope="col">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data %}
+          <tr>
+            <td><strong>{{ item.title }}</strong></td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.relevance_score }}</td>
+            <td>{{ item.explanation }}</td>
+            <td>{{ item.link }}</td>
+             <td>{{ item.link }}</td>
+            <!-- <td>
+              {% set truncated = item.full_description[:200] %}
+              <span class="short-desc">{{ truncated }}{% if item.full_description|length > 200 %}...{% endif %}</span>
+              <span class="full-desc d-none">{{ item.full_description }}</span>
+              {% if item.full_description|length > 200 %}
+                <br>
+                <span class="toggle-link">View More</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ item.link }}" target="_blank" class="btn btn-custom btn-sm">View Posting</a>
+            </td> -->
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <script>
+    // Toggle functionality for View More / View Less in table
+    document.addEventListener("DOMContentLoaded", function() {
+      const toggles = document.querySelectorAll(".toggle-link");
+      toggles.forEach(function(toggle) {
+        toggle.addEventListener("click", function() {
+          const td = toggle.closest("td");
+          const shortDesc = td.querySelector(".short-desc");
+          const fullDesc = td.querySelector(".full-desc");
+          if (fullDesc.classList.contains("d-none")) {
+            shortDesc.classList.add("d-none");
+            fullDesc.classList.remove("d-none");
+            toggle.textContent = "View Less";
+          } else {
+            shortDesc.classList.remove("d-none");
+            fullDesc.classList.add("d-none");
+            toggle.textContent = "View More";
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
